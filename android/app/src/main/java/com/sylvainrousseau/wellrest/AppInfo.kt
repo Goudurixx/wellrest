@@ -41,6 +41,7 @@ object AppInfo {
 
     private const val LICENSES =
         "AndroidX Core (androidx.core:core-ktx)\nCopyright The Android Open Source Project\nApache License 2.0\n\n" +
+        "Shizuku API (dev.rikka.shizuku)\nCopyright RikkaW\nApache License 2.0\n\n" +
         "Kotlin Standard Library\nCopyright JetBrains s.r.o. and Kotlin contributors\nApache License 2.0\n\n" +
         "Full licence text: apache.org/licenses/LICENSE-2.0"
 
@@ -73,12 +74,18 @@ object AppInfo {
                 "Nothing is stored or sent. WellRest has no internet access.",
                 "You can turn it off anytime in Android settings.",
             ),
-            hint = "On the next screen, turn on WellRest.",
+            hint = if (ShizukuSetup.available()) "Shizuku is running: WellRest will set itself up. Approve the request in Shizuku."
+                   else "On the next screen, turn on WellRest.",
             primary = "Continue",
             secondary = "Not now",
         ) {
             Prefs(activity).disclosureAccepted = true
-            activity.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+            if (ShizukuSetup.available()) {
+                ShizukuSetup.setup(activity) { ok, msg ->
+                    android.widget.Toast.makeText(activity, msg, android.widget.Toast.LENGTH_LONG).show()
+                    if (!ok) activity.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+                }
+            } else activity.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
         }
     }
 

@@ -26,6 +26,8 @@ object ListenerHealth {
 
     /** Forceful: toggle the component so the system rebinds it. */
     fun forceRebind(ctx: Context) {
+        // With Shizuku: drop and re-grant access, which always makes the system rebind
+        if (ShizukuSetup.rebind(ctx)) return
         val pm = ctx.packageManager
         val c = component(ctx)
         runCatching {

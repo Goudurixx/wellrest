@@ -73,13 +73,28 @@ stateDiagram-v2
 
 ## Install
 
-Download the latest APK from [Releases](https://github.com/Goudurixx/wellrest/releases)
-(Google Play listing coming soon), then:
+Google Play listing coming soon. Until then, pick one:
 
-1. Open WellRest and allow **Notification access** when asked.
+### Recommended: Obtainium + Shizuku (installs and auto-updates)
+
+1. Install and start [Shizuku](https://shizuku.rikka.app/).
+2. Install [Obtainium](https://github.com/ImranR98/Obtainium), and in its settings set the installer to **Shizuku**.
+3. In Obtainium tap **Add app** and paste `https://github.com/Goudurixx/wellrest`.
+   Obtainium installs the latest release and updates WellRest whenever a new one is published.
+4. Open WellRest → **Continue** → approve the request in Shizuku. WellRest grants itself
+   notification access and the battery exemption. Done.
+
+### Manual APK
+
+Download the latest APK from [Releases](https://github.com/Goudurixx/wellrest/releases), then:
+
+1. Open WellRest and allow **Notification access** when asked (one tap if Shizuku is running).
 2. *Sideloaded APK only:* if the toggle is greyed out, go to App info → ⋮ → **Allow restricted settings** first.
 3. Set battery usage to **Unrestricted** (Samsung: *Never sleeping apps*) so Android doesn't stop the listener.
 4. Start a WHOOP Strength Trainer workout.
+
+If Play Protect blocks the install, install through Shizuku instead:
+`sh rish -c "cp /sdcard/Download/WellRest.apk /data/local/tmp/wr.apk && pm install -r /data/local/tmp/wr.apk"`
 
 ## Build
 

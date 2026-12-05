@@ -71,6 +71,9 @@ class SettingsActivity : Activity() {
                 startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).setData(Uri.parse("package:$packageName")))
             })
         }
+        if (ShizukuSetup.available()) {
+            setup.addView(action("Set up with Shizuku (one tap)") { AppInfo.requestNotificationAccess(this) })
+        }
         setup.addView(action("Notification access") { AppInfo.requestNotificationAccess(this) })
         setup.addView(action("Reconnect to WHOOP") {
             ListenerHealth.forceRebind(this)
