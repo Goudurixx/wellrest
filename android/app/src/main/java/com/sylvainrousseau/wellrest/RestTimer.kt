@@ -93,11 +93,17 @@ object RestTimer {
     /** true while RestService holds the notification (card can be colorized) */
     val foreground get() = svc == Svc.FOREGROUND
 
+    /** Last countdown second that buzzed (3, 2, 1), so each one buzzes once. */
+    private var lastCountdownTick = 0
+
     private val tick = object : Runnable {
         lateinit var ctx: Context
         override fun run() {
             val left = endElapsed - SystemClock.elapsedRealtime()
             if (left <= 0) { finish(ctx, rang = true); return }
+            // Last 3 seconds: one short tick per second (3, 2, 1), then the full ring at 0
+            val sec = ((left + 500) / 1000).toInt()
+            if (sec in 1..3 && sec != lastCountdownTick) { lastCountdownTick = sec; countdownTick(ctx) }
             notifyNow(ctx)
             handler.postDelayed(this, (left % 1000).let { if (it < 50) 1000 else it }.coerceAtMost(1000))
         }
@@ -115,6 +121,7 @@ object RestTimer {
         startedAt = SystemClock.elapsedRealtime() - alreadyElapsedMs
 
         generation++
+        lastCountdownTick = 0
         totalMs = seconds * 1000L
         // WHOOP's clock only nudges the start; it can never eat the rest (stale cards under power saving)
         endElapsed = SystemClock.elapsedRealtime() + totalMs - alreadyElapsedMs.coerceIn(0, minOf(MAX_SYNC_MS, totalMs / 2))
@@ -153,6 +160,7 @@ object RestTimer {
         val now = SystemClock.elapsedRealtime()
         if (wantedEnd - now < 1000) return
         endElapsed = wantedEnd
+        lastCountdownTick = 0
         LogStore.add("resynced with WHOOP (${if (drift > 0) "+" else ""}${drift / 1000.0}s)")
         handler.removeCallbacks(tick)
         tick.ctx = ctx.applicationContext
@@ -330,13 +338,23 @@ object RestTimer {
      */
     private fun ring(ctx: Context) {
         if (Prefs(ctx).soundEnabled) playChime(ctx)
-
-        @Suppress("DEPRECATION")
-        val vib: Vibrator = if (Build.VERSION.SDK_INT >= 31)
-            (ctx.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
-        else ctx.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-        vib.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 400, 150, 400), -1))
+        vibrator(ctx).vibrate(VibrationEffect.createWaveform(longArrayOf(0, 400, 150, 400), -1))
     }
+
+    /** A short, firm tick for each of the last 3 seconds: clearly lighter than the end ring. */
+    private fun countdownTick(ctx: Context) {
+        val vib = vibrator(ctx)
+        val effect = if (Build.VERSION.SDK_INT >= 31 &&
+            vib.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_CLICK))
+            VibrationEffect.startComposition().addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, 1f).compose()
+        else VibrationEffect.createOneShot(70, VibrationEffect.DEFAULT_AMPLITUDE)
+        vib.vibrate(effect)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun vibrator(ctx: Context): Vibrator = if (Build.VERSION.SDK_INT >= 31)
+        (ctx.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
+    else ctx.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
 
     private fun playChime(ctx: Context) {
         val attrs = AudioAttributes.Builder()
