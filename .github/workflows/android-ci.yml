@@ -30,7 +30,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Build debug APK and run lint
-        run: ./gradlew --no-daemon assembleDebug lintDebug
+        run: ./gradlew --no-daemon assembleDebug lintGithubDebug lintPlayDebug
 
       - name: Check release build (R8 / resource shrinking)
         run: ./gradlew --no-daemon assembleRelease
@@ -38,12 +38,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: wellrest-debug-${{ github.sha }}
-          path: android/app/build/outputs/apk/debug/*.apk
+          path: android/app/build/outputs/apk/*/debug/*.apk
           retention-days: 14
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lint-report
-          path: android/app/build/reports/lint-results-debug.html
+          path: android/app/build/reports/lint-results-*.html
           retention-days: 14

@@ -44,7 +44,7 @@ starts a rest countdown the moment a set ends, and alerts you when it's time for
 
 - **Hands-free** — starts automatically when WHOOP switches from a set to “Up Next”
 - **Shows what's next** — the next exercise and a live countdown, in a card styled to match WHOOP's
-- **Rings once, even on silent** — a single alert on the alarm stream, plus a double buzz
+- **Rings once, even on vibrate** — a single chime on the media stream (so it reaches your headphones), plus a double buzz
 - **Adjustable rest** — turn the crown dial from 15 s to 10 min, or tap a 30 s / 45 s / 1:00 / 1:30 / 2:00 preset
 - **Smart cancel** — stops by itself if you start the next set early
 - **Private by design** — no internet permission, no account, no analytics; everything stays on the phone
@@ -102,8 +102,8 @@ If Play Protect blocks the install, install through Shizuku instead:
 
 ```bash
 cd android
-./gradlew assembleDebug        # android/app/build/outputs/apk/debug/
-./gradlew lintDebug
+./gradlew assembleDebug        # android/app/build/outputs/apk/{github,play}/debug/
+./gradlew lintGithubDebug lintPlayDebug
 ```
 
 **iOS:** Xcode 26. See [`ios/README.md`](ios/README.md).
@@ -121,7 +121,8 @@ release, are skipped. A tag (`git tag android-v1.6.3 && git push origin android-
 
 The workflow derives `versionCode` from the version (`1.6.2` → `10602`), builds the signed **AAB** and
 **APK**, attaches them to a GitHub Release with notes, and, if Play credentials are configured,
-uploads the AAB to the Play **internal testing** track. Until the signing secrets below exist, it
+uploads the AAB to the Play **internal testing** track. The AAB is the `play` build, without Shizuku; the APK is the
+`github` build, with it. Until the signing secrets below exist, it
 publishes a **pre-release with a debug-signed preview APK** instead (installable, not for Play).
 
 **iOS:** `ios-v*` tags, pipeline to be added (see [handover §7](ios/HANDOVER.md#7-release-pipeline-to-add-at-milestone-7)).

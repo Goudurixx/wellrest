@@ -1,18 +1,33 @@
 # Google Play submission notes — WellRest
 
-## Before the first upload
-1. **App name: WellRest** (no third-party trademark in the title). WHOOP is mentioned only in the
-   description, always with the non-affiliation disclaimer.
-2. **applicationId** `com.sylvainrousseau.wellrest` is permanent once published — change it now if wanted.
-3. Privacy policy: https://goudurixx.github.io/wellrest/privacy-policy.html (GitHub Pages, branch `main`, folder `/docs`).
-   Support email: sylvain.rousseau.apps@gmail.com
-4. Create the upload key and add the repository secrets listed in the README, then release by
-   pushing a tag (`git tag android-v1.5.4 && git push origin android-v1.5.4`). The first AAB must be uploaded to
-   Play Console manually; later ones go to the internal track automatically once
-   `PLAY_SERVICE_ACCOUNT_JSON` is set.
+## Two builds
+- **play**: the AAB for Google Play (`./gradlew bundlePlayRelease`). No Shizuku: an app that grants itself
+  notification access or a battery exemption risks rejection under Device and Network Abuse.
+- **github**: the APK on GitHub Releases (`./gradlew assembleGithubRelease`), with one-tap Shizuku setup.
+
+Never upload a 1.8.0 bundle to Play: it still contains Shizuku.
+
+## Steps to publish
+1. **Developer account**: new personal account at play.google.com/console/signup, using
+   sylvain.rousseau.apps@gmail.com. Fee, identity and phone verification.
+2. **Upload key**: add the four repository secrets listed in the README, then run Actions → Android Release.
+   The GitHub release then contains `WellRest-X.Y.Z.aab`.
+3. **Create the app** in Play Console: name WellRest, English (US), App, Free. Accept Play App Signing.
+   The application ID `com.sylvainrousseau.wellrest` is permanent once uploaded.
+4. **App content and store listing**: copy the answers below. Graphics are in `shared/store/`.
+5. **Closed testing**: upload the AAB, add testers, share the opt-in link. At least 12 testers must stay opted in
+   for 14 days in a row.
+6. **Apply for production**, answer the questions about the test, then release.
+
+The first AAB is uploaded by hand; later ones go to the internal track automatically once
+`PLAY_SERVICE_ACCOUNT_JSON` is set.
 
 ## Play Console → App content
-**Privacy policy:** the hosted URL above.
+**Privacy policy:** https://goudurixx.github.io/wellrest/privacy-policy.html
+
+**App access:** all functionality is available without a login. Note for reviewers: "Automatic start needs the
+WHOOP app with a Strength Trainer workout in progress. Without WHOOP, tap START on the main screen to run
+the same rest countdown, notification and alert."
 
 **Data safety:** no data collected, no data shared.
 - Notification content is processed only on the device and never transmitted (no INTERNET permission),
@@ -45,16 +60,23 @@ screen). Reviewers may ask why: "Core functionality — detects the end of a set
 workout notification to start the rest timer automatically. Other apps' notifications are ignored."
 
 ## Listing draft
+**App name:** WellRest
+**Category:** Health & Fitness. **Contact email:** sylvain.rousseau.apps@gmail.com
+**Website:** https://goudurixx.github.io/wellrest/
+**Graphics:** `shared/brand/icon-512.png`, `shared/store/feature-graphic.png`, `shared/store/phone-*.png`
+
 **Short description (80):** Automatic rest timer that starts when your WHOOP set ends.
 
 **Full description:**
 Never lose track of your rest again. WellRest watches the WHOOP Strength Trainer workout
 notification on your phone and starts a rest countdown the moment you finish a set. When your
-rest is over, it rings once — even with your phone on silent — so you're ready for the next set.
+rest is over, a chime plays through your headphones or speaker and the phone vibrates.
 
 • Starts automatically at the end of each set
 • Shows the next exercise and a live countdown in your notification shade
+• Counts you in with a short buzz at 3, 2, 1
 • Adjustable rest: 15 s to 10 min, quick presets
+• Start a rest by hand anytime, from the app or the notification
 • Cancels itself if you start your next set early
 • Private by design: works entirely on your phone, no internet access, no account, no ads
 
