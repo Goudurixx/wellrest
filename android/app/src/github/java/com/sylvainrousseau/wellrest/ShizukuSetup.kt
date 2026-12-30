@@ -11,9 +11,12 @@ import rikka.shizuku.Shizuku
  * Optional one-tap setup for people who run Shizuku. With the user's approval in Shizuku,
  * WellRest runs a few shell commands on itself: allow restricted settings, grant notification
  * access, exempt itself from battery optimisation, and rebind its listener when Samsung drops it.
+ * GitHub build only: the Google Play build has a no-op version in src/play.
  * Without Shizuku nothing here runs and the normal manual setup is used.
  */
 object ShizukuSetup {
+
+    const val LICENSE = "Shizuku API (dev.rikka.shizuku)\nCopyright RikkaW\nApache License 2.0\n\n"
 
     private const val REQUEST_CODE = 4242
     private val main = Handler(Looper.getMainLooper())

@@ -24,8 +24,20 @@ android {
         minSdk = 26
         targetSdk = 36 // Google Play: new apps & updates must target API 36 since 31 Aug 2026
         // CI overrides these from the git tag: ./gradlew bundleRelease -PversionName=1.5.0 -PversionCode=42
-        versionCode = (findProperty("versionCode") as String?)?.toInt() ?: 10800
-        versionName = (findProperty("versionName") as String?) ?: "1.8.0"
+        versionCode = (findProperty("versionCode") as String?)?.toInt() ?: 10801
+        versionName = (findProperty("versionName") as String?) ?: "1.8.1"
+    }
+
+    // github: APK on GitHub Releases, with optional Shizuku setup.
+    // play:   AAB for Google Play, without Shizuku (an app granting itself access risks rejection).
+    flavorDimensions += "store"
+    productFlavors {
+        create("github") {
+            dimension = "store"
+            isDefault = true
+            proguardFile("proguard-shizuku.pro")
+        }
+        create("play") { dimension = "store" }
     }
 
     signingConfigs {
@@ -67,6 +79,6 @@ android {
 
 dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
-    implementation("dev.rikka.shizuku:api:13.1.5")
-    implementation("dev.rikka.shizuku:provider:13.1.5")
+    "githubImplementation"("dev.rikka.shizuku:api:13.1.5")
+    "githubImplementation"("dev.rikka.shizuku:provider:13.1.5")
 }

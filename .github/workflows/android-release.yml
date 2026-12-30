@@ -103,8 +103,8 @@ jobs:
       - name: Build
         if: steps.version.outputs.skip != 'true'
         run: >
-          ./gradlew --no-daemon assembleRelease
-          ${{ steps.signing.outputs.signed == 'true' && 'bundleRelease' || '-PpreviewSigning=true' }}
+          ./gradlew --no-daemon assembleGithubRelease
+          ${{ steps.signing.outputs.signed == 'true' && 'bundlePlayRelease' || '-PpreviewSigning=true' }}
           -PversionName=${{ steps.version.outputs.name }}
           -PversionCode=${{ steps.version.outputs.code }}
 
@@ -115,11 +115,11 @@ jobs:
           V=${{ steps.version.outputs.name }}
           mkdir dist
           if [ "${{ steps.signing.outputs.signed }}" = "true" ]; then
-            cp app/build/outputs/apk/release/app-release.apk dist/WellRest-$V.apk
-            cp app/build/outputs/bundle/release/app-release.aab dist/WellRest-$V.aab
-            cp app/build/outputs/mapping/release/mapping.txt dist/mapping-$V.txt
+            cp app/build/outputs/apk/github/release/app-github-release.apk dist/WellRest-$V.apk
+            cp app/build/outputs/bundle/playRelease/app-play-release.aab dist/WellRest-$V.aab
+            cp app/build/outputs/mapping/playRelease/mapping.txt dist/mapping-$V.txt
           else
-            cp app/build/outputs/apk/release/app-release.apk dist/WellRest-$V-preview.apk
+            cp app/build/outputs/apk/github/release/app-github-release.apk dist/WellRest-$V-preview.apk
           fi
           ls -la dist
 

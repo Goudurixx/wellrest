@@ -41,7 +41,7 @@ object AppInfo {
 
     private const val LICENSES =
         "AndroidX Core (androidx.core:core-ktx)\nCopyright The Android Open Source Project\nApache License 2.0\n\n" +
-        "Shizuku API (dev.rikka.shizuku)\nCopyright RikkaW\nApache License 2.0\n\n" +
+        ShizukuSetup.LICENSE +
         "Kotlin Standard Library\nCopyright JetBrains s.r.o. and Kotlin contributors\nApache License 2.0\n\n" +
         "Full licence text: apache.org/licenses/LICENSE-2.0"
 
